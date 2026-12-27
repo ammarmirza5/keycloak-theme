@@ -1,488 +1,368 @@
-/* ─────────────────────────────────────────────────────────────────────
-   Sabthings ID — login theme
-   Keycloak 26 / keycloak.v2 (PatternFly v5).
+/* Sabthings One Auth: login theme for Keycloak 26 (keycloak.v2, PatternFly 5).
+   Split screen: the brand panel on one side, the form on the other.
+   On a phone the panel becomes a band at the top.
+   Loaded after the parent's css/styles.css (see theme.properties). */
 
-   Strategy: keycloak.v2 lays the header (logo) and the card out as siblings
-   in a flex ROW, which is what pushed the logo off to the side. We hide the
-   header entirely and force the whole page into one perfectly-centered card.
-───────────────────────────────────────────────────────────────────── */
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 500; font-display: swap; src: url("../fonts/PlusJakartaSans-Medium.woff2") format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; font-display: swap; src: url("../fonts/PlusJakartaSans-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; font-display: swap; src: url("../fonts/PlusJakartaSans-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; font-display: swap; src: url("../fonts/PlusJakartaSans-ExtraBold.woff2") format("woff2"); }
 
 :root {
-  --sb-primary:        #1e3a8a;
-  --sb-primary-hover:  #1d4ed8;
-  --sb-primary-active: #172554;
-  --sb-accent:         #2563eb;
+  --sb-violet: #6b35e8;
+  --sb-violet-dark: #5826cc;
+  --sb-violet-darker: #43209b;
+  --sb-ring: rgba(107, 53, 232, 0.24);
+  --sb-ink: #1e1147;
+  --sb-muted: #5b5475;
+  --sb-line: #8e86a8;
+  --sb-line-soft: #e4dbfd;
+  --sb-error: #be123c;
+  --sb-radius: 12px;
+  --sb-font: "Plus Jakarta Sans", "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  /* The line under "Sign in" */
+  --sb-signin-note: "One account for all Sabthings apps.";
 
-  --sb-page-bg:    #eef2f7;
-  --sb-card-bg:    #ffffff;
-  --sb-border:     #e5e9f0;
-  --sb-border-strong: #cbd5e1;
-
-  --sb-text:    #0f172a;
-  --sb-muted:   #64748b;
-  --sb-error:   #b91c1c;
-
-  --pf-v5-global--primary-color--100: var(--sb-primary);
-  --pf-v5-global--primary-color--200: var(--sb-primary-hover);
-  --pf-v5-global--link--Color:        var(--sb-accent);
-  --pf-v5-global--link--Color--hover: var(--sb-primary-hover);
-  --pf-v5-global--FontFamily--sans-serif:
-      "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  /* PatternFly's own variables, so pages we do not restyle still match */
+  --pf-v5-global--primary-color--100: var(--sb-violet);
+  --pf-v5-global--primary-color--200: var(--sb-violet-dark);
+  --pf-v5-global--active-color--100: var(--sb-violet);
+  --pf-v5-global--link--Color: var(--sb-violet-dark);
+  --pf-v5-global--link--Color--hover: var(--sb-violet-darker);
+  --pf-v5-global--Color--100: var(--sb-ink);
+  --pf-v5-global--Color--200: var(--sb-muted);
+  --pf-v5-global--danger-color--100: var(--sb-error);
+  --pf-v5-global--FontFamily--text: var(--sb-font);
+  --pf-v5-global--FontFamily--heading: var(--sb-font);
 }
 
-/* ── Page background ──────────────────────────────────────────────── */
+/* Page: panel + form */
 
-html, body {
+.login-pf body {
   margin: 0;
-  padding: 0;
-  min-height: 100vh;
-  color: var(--sb-text);
-  font-family: var(--pf-v5-global--FontFamily--sans-serif);
+  height: auto;
+  background: #fff;
+  color: var(--sb-ink);
+  font: 500 16px/1.5 var(--sb-font);
   -webkit-font-smoothing: antialiased;
-  background:
-    radial-gradient(1100px 600px at 15% -10%, rgba(37, 99, 235, 0.10), transparent 55%),
-    radial-gradient(1000px 600px at 110% 110%, rgba(30, 58, 138, 0.10), transparent 55%),
-    linear-gradient(180deg, #f4f7fb 0%, var(--sb-page-bg) 100%);
-  background-attachment: fixed;
 }
 
-/* ── Center EVERYTHING. Every wrapper keycloak.v2 might use is forced
-   into a centered flex column so the card lands dead-center. ──────── */
-
-body.login-pf-page,
-.login-pf,
-.login-pf-page,
-.login-pf-page .login-pf-page-wrapper,
-.kc-page,
-.kcBodyClass,
-.kc-page-fixed-width-fluid,
-.pf-v5-c-login,
-.pf-v5-c-login__container,
-.pf-v5-c-login__main,
-body > div:first-child {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  width: 100% !important;
+.pf-v5-c-login {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   min-height: 100vh;
-  margin: 0 !important;
-  padding: 24px !important;
-  box-sizing: border-box;
-  float: none !important;
+  padding: 0;
+  /* The panel colour goes on behind the panel, for pages taller than the screen */
+  background: linear-gradient(to right, var(--sb-violet) 50%, #fff 50%);
 }
 
-/* Don't double-stack 100vh on nested wrappers (only the outermost needs it) */
-.pf-v5-c-login__container,
-.login-pf-page .login-pf-page-wrapper {
-  min-height: auto;
-  padding: 0 !important;
+.pf-v5-c-login::before {
+  content: "";
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  background: var(--sb-violet) url("../img/sabthings-apps-panel.svg") left center / cover no-repeat;
 }
 
-/* Inner content wrappers should fill the card, not sit in a narrow column.
-   This is what made the title wrap and the form look squeezed. */
-#kc-content,
-#kc-content-wrapper,
-.pf-v5-c-login__main-body,
-.pf-v5-c-login__main-header,
-.kc-content,
-.login-pf-page .card-pf > * {
-  width: 100% !important;
-  max-width: 100% !important;
-  box-sizing: border-box;
-}
-
-#kc-page-title { white-space: normal; }
-
-/* ── Hide the logo/header — user asked for no logo ────────────────── */
-
-#kc-header,
-.login-pf-page-header,
-header.kc-header,
-#kc-header-wrapper,
-.pf-v5-c-login__header,
-.kc-logo-text,
-.login-pf-brand {
-  display: none !important;
-}
-
-/* ── The card ─────────────────────────────────────────────────────── */
-
-.card-pf,
-.login-pf-page .card-pf,
-.kc-page-default-content,
-.pf-v5-c-login__main,
-div[class*="kcLoginClass"] {
-  background: var(--sb-card-bg) !important;
-  border: 1px solid var(--sb-border) !important;
-  border-radius: 16px !important;
-  box-shadow:
-    0 1px 3px rgba(15, 23, 42, 0.06),
-    0 12px 32px rgba(15, 23, 42, 0.10) !important;
-  padding: 40px 36px !important;
-  width: 100% !important;
-  max-width: 420px !important;
-  box-sizing: border-box;
-  margin: 0 auto !important;
-}
-
-/* re-apply min-height:auto override above shouldn't strip card padding */
-.pf-v5-c-login__main { padding: 40px 36px !important; }
-
-/* ── Title ────────────────────────────────────────────────────────── */
-
-#kc-page-title,
-h1#kc-page-title {
-  font-size: 23px;
-  font-weight: 700;
-  color: var(--sb-text);
-  margin: 0 0 6px;
-  text-align: center;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-}
-
-/* Optional subtitle (rendered via messages if present) */
-#kc-page-subtitle,
-.kc-subtitle {
+.pf-v5-c-login__container {
   display: block;
-  text-align: center;
-  color: var(--sb-muted);
-  font-size: 14px;
-  margin: 0 0 28px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 448px;
+  margin: 0;
+  padding: 40px 24px;
+  place-self: center;
 }
 
-/* When there's no subtitle, give the title bottom spacing */
-#kc-page-title { margin-bottom: 28px; }
+/* Logo. The words stay in the page for screen readers. */
 
-/* ── Form ─────────────────────────────────────────────────────────── */
+.pf-v5-c-login__header { margin: 0 0 40px; padding: 0; }
 
-#kc-form, #kc-form-wrapper { margin: 0; }
+#kc-header-wrapper {
+  width: 290px;
+  max-width: 100%;
+  aspect-ratio: 1790 / 360;
+  background: url("../img/sabthings-one-auth-logo.svg") left center / contain no-repeat;
+  color: transparent !important;
+  font-size: 0;
+  letter-spacing: 0;
+  text-transform: none;
+}
 
-.pf-v5-c-form__group,
-.form-group { margin-bottom: 18px; }
+/* The form area is flat on white: no card */
 
-label,
+.pf-v5-c-login__main { margin: 0; background: transparent; box-shadow: none; }
+
+.pf-v5-c-login__main-header {
+  display: block;
+  padding: 0 0 24px;
+  border-top: 0;
+}
+
+#kc-page-title {
+  margin: 0;
+  color: var(--sb-ink);
+  font: 800 34px/1.2 var(--sb-font);
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+[data-page-id="login-login"] .pf-v5-c-login__main-header::after {
+  content: var(--sb-signin-note);
+  display: block;
+  margin-top: 6px;
+  color: var(--sb-muted);
+  font-size: 15px;
+}
+
+.pf-v5-c-login__main-header-utilities { margin-top: 16px; }
+.pf-v5-c-login__main-body { padding: 0; }
+.pf-v5-c-login__main-footer { padding: 0; }
+
+/* Fields. Keycloak wraps each input; the wrapper is drawn as the field. */
+
+.pf-v5-c-form { gap: 16px; }
+
+.pf-v5-c-form__group-label { padding-bottom: 6px !important; }
+.pf-v5-c-form__group > :is(label, .pf-v5-c-form__label) { display: inline-block; margin-bottom: 6px; }
+.subtitle { margin-bottom: 16px; font-size: 14px; }
+
 .pf-v5-c-form__label,
 .pf-v5-c-form__label-text {
-  display: block;
-  font-size: 13px;
+  color: var(--sb-ink);
+  font-size: 14px;
   font-weight: 600;
-  color: #334155;
-  margin-bottom: 7px;
+  line-height: 20px;
 }
 
-/* keycloak.v2 nests the real <input> inside a .pf-v5-c-form-control wrapper.
-   We make the WRAPPER look like the field (border, radius, height) and make
-   the inner <input> a transparent borderless fill — no more nested boxes. */
-
-.pf-v5-c-form-control {
-  display: flex !important;
-  align-items: center !important;
-  width: 100% !important;
-  height: 46px !important;
-  padding: 0 13px !important;
-  border: 1px solid var(--sb-border-strong) !important;
-  border-radius: 10px !important;
-  background: #ffffff !important;
-  box-sizing: border-box;
-  box-shadow: none !important;
-  transition: border-color 130ms ease, box-shadow 130ms ease;
-}
-
-.pf-v5-c-form-control:focus-within {
-  border-color: var(--sb-primary) !important;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18) !important;
-}
-
-/* The actual input INSIDE the wrapper — strip its own chrome */
-.pf-v5-c-form-control > input,
-.pf-v5-c-form-control input {
-  flex: 1 1 auto !important;
-  width: 100% !important;
-  height: 100% !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  outline: none !important;
-  font-size: 14.5px !important;
-  color: var(--sb-text) !important;
-}
-
-/* Bare inputs NOT wrapped in .pf-v5-c-form-control (older templates) */
-input[type="text"]:not(.pf-v5-c-form-control input),
-input[type="email"]:not(.pf-v5-c-form-control input),
-input[type="password"]:not(.pf-v5-c-form-control input) {
-  width: 100% !important;
-  height: 46px !important;
-  padding: 11px 13px !important;
-  border: 1px solid var(--sb-border-strong) !important;
-  border-radius: 10px !important;
-  background: #ffffff !important;
-  font-size: 14.5px !important;
-  color: var(--sb-text) !important;
-  box-sizing: border-box;
-  box-shadow: none !important;
-  outline: none !important;
-  transition: border-color 130ms ease, box-shadow 130ms ease;
-}
-input[type="text"]:not(.pf-v5-c-form-control input):focus,
-input[type="email"]:not(.pf-v5-c-form-control input):focus,
-input[type="password"]:not(.pf-v5-c-form-control input):focus {
-  border-color: var(--sb-primary) !important;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18) !important;
-}
-
-input::placeholder { color: #94a3b8; opacity: 1; }
-
-/* Password field + reveal-eye: the input-group IS the bordered field;
-   input and eye button sit inside it borderless. */
+.pf-v5-c-form-control,
 .pf-v5-c-input-group {
-  display: flex !important;
-  align-items: center !important;
-  width: 100% !important;
-  height: 46px !important;
-  border: 1px solid var(--sb-border-strong) !important;
-  border-radius: 10px !important;
+  box-sizing: border-box;
+  height: 50px;
+  border: 1px solid var(--sb-line);
+  border-radius: var(--sb-radius);
+  background: #fff;
   overflow: hidden;
-  background: #fff !important;
-  box-shadow: none !important;
-  transition: border-color 130ms ease, box-shadow 130ms ease;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
 }
+
+.pf-v5-c-form-control::before,
+.pf-v5-c-form-control::after,
+.pf-v5-c-input-group .pf-v5-c-button::after { display: none; }
+
+.pf-v5-c-form-control > :is(input, select) {
+  height: 100%;
+  padding: 0 14px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--sb-ink);
+  font: 500 16px/1.5 var(--sb-font);
+}
+
+.pf-v5-c-form-control > select { padding-right: 40px; }
+
+/* A browser-filled field stays white */
+.pf-v5-c-form-control > input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 100px #fff inset;
+  -webkit-text-fill-color: var(--sb-ink);
+}
+
+.pf-v5-c-form-control:focus-within,
 .pf-v5-c-input-group:focus-within {
-  border-color: var(--sb-primary) !important;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18) !important;
+  border-color: var(--sb-violet);
+  box-shadow: 0 0 0 3px var(--sb-ring);
 }
-/* a .pf-v5-c-form-control may sit INSIDE the input-group — flatten it */
+
+/* Password: the group is the field; the input and the eye sit inside it */
+.pf-v5-c-input-group { align-items: stretch; }
 .pf-v5-c-input-group .pf-v5-c-form-control {
-  border: 0 !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  height: 100% !important;
-  flex: 1 1 auto !important;
-  padding: 0 13px !important;
-}
-.pf-v5-c-input-group input {
-  border: 0 !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  outline: none !important;
-  height: 100% !important;
-  flex: 1 1 auto !important;
-}
-.pf-v5-c-input-group .pf-v5-c-button,
-.pf-v5-c-input-group button {
-  border: 0 !important;
-  background: transparent !important;
-  padding: 0 14px !important;
-  height: 100% !important;
-  color: var(--sb-muted) !important;
-  cursor: pointer;
-  flex: 0 0 auto;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
 
-/* ── Options row (Keep me signed in / Forgot password) ────────────── */
-
-#kc-form-options {
-  display: flex !important;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin: 2px 0 22px;
-  flex-wrap: nowrap;
+.pf-v5-c-input-group .pf-v5-c-button {
+  width: 48px;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--sb-muted);
 }
 
-#kc-form-options > div { min-width: 0; }
+.pf-v5-c-input-group .pf-v5-c-button:hover { color: var(--sb-violet-dark); }
 
-.checkbox label,
-.pf-v5-c-check__label {
-  font-size: 13px;
-  color: #475569;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
+.pf-v5-c-input-group .pf-v5-c-button:focus-visible {
+  outline: 2px solid var(--sb-violet);
+  outline-offset: -5px;
+  border-radius: 10px;
+}
+
+/* Field with a mistake */
+.pf-v5-c-form-control.pf-m-error,
+.pf-v5-c-input-group:has(.pf-m-error) {
+  border: 2px solid var(--sb-error);
+}
+.pf-v5-c-input-group .pf-v5-c-form-control.pf-m-error { border: 0; }
+.pf-v5-c-form-control__utilities { align-self: center; padding: 0 14px 0 0; }
+.pf-v5-c-form-control__icon.pf-m-status { color: var(--sb-error); }
+
+.kc-feedback-text { font-size: 14px; line-height: 20px; }
+.pf-v5-c-helper-text__item.pf-m-error .kc-feedback-text {
+  color: var(--sb-error);
+  font-weight: 600;
+}
+
+/* Remember me, Forgot password */
+
+.pf-v5-c-form__helper-text { margin-top: 8px; }
+.pf-v5-c-form__helper-text:not(:has(.pf-v5-c-helper-text > *)) { display: none; }
+.pf-v5-c-form__helper-text .pf-v5-c-helper-text { align-items: center; gap: 12px; }
+
+.pf-v5-c-check { display: flex; align-items: center; }
+label.pf-v5-c-check { gap: 9px; min-height: 36px; cursor: pointer; }
+
+.pf-v5-c-check__label { color: var(--sb-ink); font-size: 14px; line-height: 20px; }
+
+.pf-v5-c-check__input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  align-self: center;
   margin: 0;
-  white-space: nowrap;
+  transform: none;
+  accent-color: var(--sb-violet);
 }
 
-#kc-form-options a,
-#kc-form-options .pf-v5-c-button--link {
-  font-size: 13px;
-  white-space: nowrap;
+.pf-v5-c-check__input:focus-visible { outline: 2px solid var(--sb-violet); outline-offset: 2px; }
+
+.pf-v5-c-login a:not(.pf-v5-c-button) {
+  color: var(--sb-violet-dark);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
 }
+.pf-v5-c-login a:not(.pf-v5-c-button):hover { color: var(--sb-violet-darker); text-decoration: underline; }
+.pf-v5-c-login a:focus-visible { outline: 2px solid var(--sb-violet); outline-offset: 3px; border-radius: 4px; }
 
-/* ── Primary button (Continue) ────────────────────────────────────── */
+/* Buttons */
 
-#kc-form-buttons { margin-top: 4px; }
+.pf-v5-c-form__actions { gap: 12px; margin: 4px 0 0; padding-top: 0 !important; }
+.pf-v5-c-form__actions > * { margin: 0; }
 
 .pf-v5-c-button.pf-m-primary,
-input[type="submit"].pf-v5-c-button,
-input[type="submit"].btn-primary,
-#kc-login,
-.kc-login-button {
-  display: block !important;
-  width: 100% !important;
-  height: 48px !important;
-  background: var(--sb-primary) !important;
-  border: 1px solid var(--sb-primary) !important;
-  color: #ffffff !important;
-  border-radius: 10px !important;
-  font-weight: 600 !important;
-  font-size: 15px !important;
-  letter-spacing: 0.01em;
-  cursor: pointer;
-  box-shadow: 0 1px 2px rgba(30, 58, 138, 0.25);
-  transition: background-color 130ms ease, transform 60ms ease;
-}
-.pf-v5-c-button.pf-m-primary:hover,
-input[type="submit"]:hover,
-#kc-login:hover {
-  background: var(--sb-primary-hover) !important;
-  border-color: var(--sb-primary-hover) !important;
-}
-.pf-v5-c-button.pf-m-primary:active,
-input[type="submit"]:active,
-#kc-login:active {
-  background: var(--sb-primary-active) !important;
-  transform: translateY(1px);
-}
-
-/* ── Links ────────────────────────────────────────────────────────── */
-
-a, a:visited {
-  color: var(--sb-accent);
+.pf-v5-c-button.pf-m-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 52px;
+  margin: 0;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--sb-radius);
+  font: 700 16px/1.3 var(--sb-font);
   text-decoration: none;
-  font-weight: 500;
+  transition: background-color 150ms ease, border-color 150ms ease;
 }
-a:hover { color: var(--sb-primary-hover); text-decoration: underline; }
+.pf-v5-c-button.pf-m-primary::after,
+.pf-v5-c-button.pf-m-secondary::after { display: none; }
 
-/* ── Social providers ─────────────────────────────────────────────── */
+.pf-v5-c-button.pf-m-primary { background: var(--sb-violet); color: #fff; }
+.pf-v5-c-button.pf-m-primary:hover { background: var(--sb-violet-dark); }
+.pf-v5-c-button.pf-m-primary:active { background: var(--sb-violet-darker); }
+.pf-v5-c-button.pf-m-primary:disabled { opacity: 0.6; cursor: progress; }
 
-#kc-social-providers { margin-top: 6px; }
+.pf-v5-c-button.pf-m-secondary {
+  min-height: 50px;
+  border: 1px solid var(--sb-line);
+  background: #fff;
+  color: var(--sb-ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+.pf-v5-c-button.pf-m-secondary:hover { border-color: var(--sb-violet); background: #f3effe; }
 
-#kc-social-providers > h2,
-#kc-social-providers > h4,
-#kc-social-providers > p,
-#kc-social-providers .kc-social-section-title {
-  position: relative;
-  text-align: center;
-  font-size: 12px;
-  font-weight: 500;
-  text-transform: none;
-  letter-spacing: 0.02em;
-  color: var(--sb-muted);
-  margin: 22px 0 16px;
+.pf-v5-c-button:is(.pf-m-primary, .pf-m-secondary):focus-visible {
+  outline: 3px solid var(--sb-violet);
+  outline-offset: 3px;
+}
+
+/* "Or sign in with", Google */
+
+.pf-v5-c-login__main-footer-band {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.pf-v5-c-login__main-footer-band:first-child { margin-block-start: 18px; }
+
+.pf-v5-c-login__main-footer-band-item {
+  color: var(--sb-muted) !important;
+  font-size: 14px !important;
+}
+
+.pf-v5-c-login__main-footer-band:has(+ #kc-social-providers) {
   display: flex;
   align-items: center;
   gap: 12px;
+  margin-bottom: 14px;
 }
-#kc-social-providers > h2::before, #kc-social-providers > h2::after,
-#kc-social-providers > h4::before, #kc-social-providers > h4::after,
-#kc-social-providers > p::before,  #kc-social-providers > p::after {
+.pf-v5-c-login__main-footer-band:has(+ #kc-social-providers)::before,
+.pf-v5-c-login__main-footer-band:has(+ #kc-social-providers)::after {
   content: "";
   flex: 1;
   height: 1px;
-  background: var(--sb-border);
+  background: var(--sb-line-soft);
 }
 
-#kc-social-providers ul,
-#kc-social-providers .kc-social-providers-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-#kc-social-providers li { margin: 0; width: 100%; }
+#kc-social-providers ul { margin: 0; padding: 0; list-style: none; }
+#kc-social-providers li { margin: 0; padding: 0 0 10px !important; }
+#kc-social-providers a { justify-content: center !important; gap: 10px; }
+#kc-social-providers a > span { margin: 0 !important; }
+#kc-social-providers svg { width: 20px; height: 20px; }
 
-#kc-social-providers a,
-#kc-social-providers .pf-v5-c-button {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 10px !important;
-  width: 100% !important;
-  height: 46px !important;
-  padding: 0 16px !important;
-  border: 1px solid var(--sb-border-strong) !important;
-  border-radius: 10px !important;
-  background: #ffffff !important;
-  color: #334155 !important;
-  font-weight: 500 !important;
-  font-size: 14.5px !important;
-  text-decoration: none !important;
-  transition: background-color 130ms ease, border-color 130ms ease;
-  box-sizing: border-box;
-}
-#kc-social-providers a:hover {
-  background: #f8fafc !important;
-  border-color: var(--sb-primary) !important;
-  text-decoration: none !important;
-}
+#kc-info { display: block; margin-top: 18px; }
+#kc-info-wrapper { text-align: center; }
 
-/* CRITICAL: clamp social icon size (this is what blew the Google G up) */
-#kc-social-providers a > i,
-#kc-social-providers a > svg,
-#kc-social-providers a > img,
-#kc-social-providers .kc-social-icon,
-#kc-social-providers .pf-v5-c-button > i,
-#kc-social-providers .pf-v5-c-button > svg,
-#kc-social-providers .pf-v5-c-button > img {
-  width: 18px !important;
-  height: 18px !important;
-  max-width: 18px !important;
-  max-height: 18px !important;
-  flex: 0 0 18px;
-  display: inline-block;
-  vertical-align: middle;
-}
+/* Messages above the form */
 
-#kc-social-providers .kc-social-provider-name { font-size: 14.5px; font-weight: 500; }
-
-/* ── Alerts ───────────────────────────────────────────────────────── */
-
-.alert, .pf-v5-c-alert {
-  border-radius: 10px;
-  font-size: 13.5px;
+.pf-v5-c-alert {
+  margin-bottom: 20px !important;
   padding: 12px 14px;
-  margin-bottom: 18px;
-  border: 1px solid transparent;
+  border: 1px solid currentColor;
+  border-radius: var(--sb-radius);
+  box-shadow: none;
 }
-.alert-error, .pf-v5-c-alert.pf-m-danger {
-  background: #fef2f2; border-color: #fecaca; color: var(--sb-error);
-}
-.alert-warning, .pf-v5-c-alert.pf-m-warning {
-  background: #fffbeb; border-color: #fde68a; color: #92400e;
-}
-.alert-success, .pf-v5-c-alert.pf-m-success {
-  background: #f0fdf4; border-color: #bbf7d0; color: #166534;
-}
-.alert-info, .pf-v5-c-alert.pf-m-info {
-  background: #eff6ff; border-color: #bfdbfe; color: #1e40af;
-}
+.pf-v5-c-alert .pf-v5-c-alert__title { color: inherit; font-weight: 600; }
+.pf-v5-c-alert .pf-v5-c-alert__icon { color: inherit; }
+.pf-v5-c-alert.pf-m-danger { background: #fff1f2; color: #9f1239; }
+.pf-v5-c-alert.pf-m-warning { background: #fffbeb; color: #92400e; }
+.pf-v5-c-alert.pf-m-success { background: #f0fdf4; color: #166534; }
+.pf-v5-c-alert.pf-m-info { background: #f3effe; color: #43209b; }
 
-/* ── Footer / register link ───────────────────────────────────────── */
+/* Tablet and phone: the panel becomes a band at the top */
 
-#kc-info, .login-pf-page footer, .kc-info-wrapper {
-  text-align: center;
-  margin-top: 22px;
-  font-size: 13px;
-  color: var(--sb-muted);
-}
-#kc-registration { text-align: center; margin-top: 20px; font-size: 13px; color: var(--sb-muted); }
+@media (max-width: 860px) {
+  .pf-v5-c-login { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; background: #fff; }
 
-/* ── Mobile ───────────────────────────────────────────────────────── */
-
-@media (max-width: 480px) {
-  .card-pf, .login-pf-page .card-pf,
-  .kc-page-default-content, .pf-v5-c-login__main {
-    padding: 30px 22px !important;
-    border-radius: 14px !important;
+  .pf-v5-c-login::before {
+    position: static;
+    height: clamp(88px, 21vh, 190px);
+    background-image: url("../img/sabthings-apps-panel-phone.svg");
+    background-position: center bottom;
   }
-  #kc-page-title { font-size: 21px; }
+
+  .pf-v5-c-login__container { padding: 28px 24px 32px; place-self: start center; }
+  .pf-v5-c-login__header { margin-bottom: 24px; }
+  #kc-header-wrapper { width: 230px; }
+  #kc-page-title { font-size: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
 }

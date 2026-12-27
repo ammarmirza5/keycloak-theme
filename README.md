@@ -1,6 +1,6 @@
-# Sabthings ID — Keycloak Theme
+# Sabthings One Auth — Keycloak Theme
 
-Custom Keycloak login theme used by all Sabthings products (Khel Maidan, Spring backend, future apps). Branded as **Sabthings ID** — one account, every app.
+Custom Keycloak login theme used by all Sabthings products (Khel Maidan, Spring backend, future apps). Branded as **Sabthings One Auth** — one account, every app.
 
 This folder is the source of truth. The live theme on `auth.sabthings.com` is whatever was last deployed from here.
 
@@ -15,10 +15,15 @@ keycloak-theme/
         ├── theme.properties                ← declares parent = keycloak.v2
         ├── resources/
         │   ├── css/sabthings.css           ← all styling overrides
-        │   └── img/logo.svg                ← Sabthings wordmark (replace with official asset)
+        │   ├── fonts/                      ← Plus Jakarta Sans (served from here, not from Google)
+        │   └── img/                        ← logo, app tiles for the panel, browser tab icon
         └── messages/
-            └── messages_en.properties      ← reworded strings (Sabthings ID branding)
+            └── messages_en.properties      ← reworded strings
+preview/index.html                          ← open in a browser to see every page (not deployed)
 ```
+
+The preview pages are saved copies of real Keycloak pages that load the theme's own
+`sabthings.css`, so a CSS change shows after a reload. Word changes do not show there.
 
 To add other languages later: drop `messages_ur.properties`, `messages_ar.properties`, etc. into `messages/`, and uncomment the `locales=` line in `theme.properties`.
 
@@ -44,7 +49,7 @@ End state on the server:
 ```
 /var/dokploy/keycloak-themes/sabthings/login/theme.properties
 /var/dokploy/keycloak-themes/sabthings/login/resources/css/sabthings.css
-/var/dokploy/keycloak-themes/sabthings/login/resources/img/logo.svg
+/var/dokploy/keycloak-themes/sabthings/login/resources/img/sabthings-one-auth-logo.svg
 /var/dokploy/keycloak-themes/sabthings/login/messages/messages_en.properties
 ```
 
@@ -73,7 +78,7 @@ In the Dokploy UI:
 4. (Optional) **Account theme** + **Email theme** can stay on `keycloak.v2` for now — they're separate
 5. **Save**
 
-Hard-reload the login page (Ctrl+Shift+R). You should see the Sabthings wordmark, navy primary button, and "Sign in to your Sabthings ID" heading.
+Hard-reload the login page (Ctrl+Shift+R). You should see the violet panel with the app tiles, the Sabthings One Auth logo and a "Sign in" heading.
 
 If `sabthings` is **not** in the dropdown:
 - The bind mount didn't pick up. Check `docker exec <keycloak-container> ls /opt/keycloak/themes/` — `sabthings` should appear alongside `base`, `keycloak`, `keycloak.v2`.
@@ -87,7 +92,7 @@ If `sabthings` is **not** in the dropdown:
 |---|---|
 | `messages_en.properties` only | Push to server (`rsync`) — no restart. New text shows on next page load. |
 | `sabthings.css` only | Push to server — no restart. Hard-reload browser (Ctrl+Shift+R) to bypass cache. |
-| `logo.svg` (same filename) | Push — no restart. Hard-reload browser. |
+| An image (same filename) | Push — no restart. Hard-reload browser. |
 | `theme.properties` | Push + **restart the Keycloak container** in Dokploy. |
 | Added a new file (e.g. a template override) | Push + restart. |
 
@@ -95,18 +100,14 @@ Pro tip: in Keycloak admin → **Realm settings → General**, set `Frontend URL
 
 ---
 
-## Replacing the placeholder logo
+## The logo
 
-Open `sabthings/login/resources/img/logo.svg`. The current contents are a generic blue gradient mark + "Sabthings ID" wordmark. Replace with the real Sabthings logo:
+`img/sabthings-one-auth-logo.svg` is made from the master files in `Sabthings/sabthings-brand/`:
+the "Two halves" symbol, "Sabthings" in Plus Jakarta Sans ExtraBold and "One Auth" in Medium.
+If you replace it, keep the filename and update `aspect-ratio` in `#kc-header-wrapper`.
 
-- **Recommended format:** SVG (scales perfectly, ~2 KB)
-- **Recommended dimensions:** 320×64 viewBox (matches the CSS height of 64px in `#kc-header-wrapper`)
-- **Keep the filename `logo.svg`** so no CSS change is needed
-- If you must use PNG, save as `logo.png` and change the line in `sabthings.css`:
-  ```css
-  background-image: url('../img/logo.png');
-  ```
-  Use 2x or 3x resolution (e.g. 640×128) so it stays crisp on retina screens.
+The app tiles are `img/sabthings-apps-panel.svg` (computer) and `img/sabthings-apps-panel-phone.svg`
+(phone). The app names are drawn as shapes, so a new or renamed app needs a new picture.
 
 ---
 
@@ -128,7 +129,7 @@ For full template overrides (changing HTML structure, not just CSS), copy the ma
 
 ## Why a custom theme (not just realm settings)
 
-Realm settings (display name, registration on/off, etc.) cover words and toggles but **cannot change visual identity**. The default `keycloak.v2` theme is generic Red Hat / Keycloak branding — fine for internal tools, wrong for a customer-facing identity service called "Sabthings ID".
+Realm settings (display name, registration on/off, etc.) cover words and toggles but **cannot change visual identity**. The default `keycloak.v2` theme is generic Red Hat / Keycloak branding — fine for internal tools, wrong for a customer-facing identity service called "Sabthings One Auth".
 
 Owning the theme also means:
 - One coherent brand across every app that authenticates here

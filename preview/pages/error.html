@@ -1,0 +1,43 @@
+<!DOCTYPE html><html class="login-pf" lang="en"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="color-scheme" content="light">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sabthings One Auth</title>
+<link rel="stylesheet" href="keycloak/patternfly.min.css">
+<link rel="stylesheet" href="keycloak/patternfly-addons.css">
+<link rel="stylesheet" href="keycloak/styles.css">
+<link rel="stylesheet" href="../../sabthings/login/resources/css/sabthings.css">
+<link rel="stylesheet" href="keycloak/preview-fonts.css">
+</head>
+<body data-preview="error" id="keycloak-bg" class="" data-page-id="login-error">
+<div class="pf-v5-c-login">
+  <div class="pf-v5-c-login__container">
+    <header id="kc-header" class="pf-v5-c-login__header">
+      <div id="kc-header-wrapper" class="pf-v5-c-brand">Sabthings One Auth</div>
+    </header>
+    <main class="pf-v5-c-login__main">
+      <div class="pf-v5-c-login__main-header">
+        <h1 class="pf-v5-c-title pf-m-3xl" id="kc-page-title">        We are sorry...
+</h1>
+      </div>
+      <div class="pf-v5-c-login__main-body">
+        <div id="kc-error-message">
+            <p class="instruction">Client not found.</p>
+        </div>
+          <div class="pf-v5-c-login__main-footer">
+          </div>
+      </div>
+        <div class="pf-v5-c-login__main-footer">
+        </div>
+    </main>
+  </div>
+</div>
+<script>
+// Preview only: the eye button works, and buttons move between the sample pages.
+document.querySelectorAll('[data-password-toggle]').forEach(b=>b.onclick=()=>{const i=document.getElementById(b.getAttribute('aria-controls')),s=i.type==='password';i.type=s?'text':'password';b.firstElementChild.className=s?b.dataset.iconHide:b.dataset.iconShow;b.setAttribute('aria-label',s?b.dataset.labelHide:b.dataset.labelShow)});
+const next={signin:'wrong',wrong:'wrong',forgot:'sent',sent:'wrong'}[document.body.dataset.preview];
+document.querySelectorAll('form').forEach(f=>f.onsubmit=e=>{e.preventDefault();if(next)location.href=next+'.html'});
+</script>
+</body></html>

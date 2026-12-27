@@ -1,0 +1,107 @@
+<!DOCTYPE html><html class="login-pf" lang="en"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="color-scheme" content="light">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sabthings One Auth</title>
+<link rel="stylesheet" href="keycloak/patternfly.min.css">
+<link rel="stylesheet" href="keycloak/patternfly-addons.css">
+<link rel="stylesheet" href="keycloak/styles.css">
+<link rel="stylesheet" href="../../sabthings/login/resources/css/sabthings.css">
+<link rel="stylesheet" href="keycloak/preview-fonts.css">
+</head>
+<body data-preview="otp" id="keycloak-bg" class="" data-page-id="login-login-config-totp">
+<div class="pf-v5-c-login">
+  <div class="pf-v5-c-login__container">
+    <header id="kc-header" class="pf-v5-c-login__header">
+      <div id="kc-header-wrapper" class="pf-v5-c-brand">Sabthings One Auth</div>
+    </header>
+    <main class="pf-v5-c-login__main">
+      <div class="pf-v5-c-login__main-header">
+        <h1 class="pf-v5-c-title pf-m-3xl" id="kc-page-title"><!-- template: login-config-totp.ftl -->
+        Set up your authenticator app
+</h1>
+      </div>
+      <div class="pf-v5-c-login__main-body">
+            <div class="pf-v5-c-alert pf-m-inline pf-v5-u-mb-md pf-m-warning">
+                <div class="pf-v5-c-alert__icon">
+                    <span class="fas fa-exclamation-triangle"></span>
+                </div>
+                <span class="pf-v5-c-alert__title kc-feedback-text">You need to set up Mobile Authenticator to activate your account.</span>
+            </div>
+<!-- template: login-config-totp.ftl -->
+        <ol id="kc-totp-settings" class="pf-v5-c-list pf-v5-u-mb-md">
+            <li>
+                <p>Install one of the following applications on your mobile:</p>
+                <ul id="kc-totp-supported-apps">
+                        <li>FreeOTP</li>
+                        <li>Microsoft Authenticator</li>
+                        <li>Google Authenticator</li>
+                </ul>
+            </li>
+                <li>
+                    <p>Open the application and scan the barcode:</p>
+                    <img id="kc-totp-secret-qr-code" src="data:image/png;base64, iVBORw0KGgoAAAANSUhEUgAAAPYAAAD2AQAAAADNaUdlAAACkUlEQVR4Xu2YMY6DMBBFZ5WCkiNwE7hYJJC4GLmJj5CSAmX2/28cAsU2W3iKuLDIPEeyx54/Y5v/2Ta7Ws7ty6+Wc/vyq+XcyJ9m9vO8JX+gW63dzAYAtDEGHx2Ig9wxyKeuedm9EwjB79Y8cmfdOmCQ9e3WYU2ROJDZ3RxTx0+Pxn0y8Js3C1wbjGv/ueEcNDwx6AX/CoTgih/O+rO7xlc9nttEK+IbQeSI771F4HCoQptWcHh17W2EEpX1VedpZUBzw5O/2ikfV/4nBEcH1Z4dnTN+Rio5DkE5nwG4BDHnlx76kw9BX85nAE4DssrNgSA9Pb+Gj/nX5Ihlzlr63WH/nceVayrnszL32Y3Srf03+XfAIo71VedJZ7Fh6GTeUx2P+VfmnrJgD/iikpPvywnBNxjaqVuJfGnnxP3vLAqna6k6zcJBxq8HNf0dP5V5bvO+/0OeuoI8CJ/dWXWhtKZrId3G/dfCInAeTRXUiBrqz8YizAxyGYSPieFsKl0ZOkmXAKSbIJy+5NeiYaW04aAYXAGDXWfAZBHqVU4c/q3LUcu8YNDWQ39y/YVytsy/NjeGDqwLB9HJ/I8d+lSZ5wv76Jo66+u057+i75U593+B4Oh+wqzC+KG7P85HVQ5pZMdZI7/wfeaH+uNvfazL0WBV6jOJpKmcCMRTw15Rw9KQR9P45SF4jp/dyqhOyi/v+11trvbUheSWeCqzfr/1pzbPc51TLhJ7xg+vK8f5rc1HVy6mPqZcevGRgZkmBs/vg8wqKq2d7x/2oe8RuG7FvMQjEybelPNLUhw+KTV35X0V9ddS8kttrv038llVF+PH+BK8+7c2NyUU+lciqUu8KZJC8L/al18t5/blV8u5/Zv/AlWaFHxCXWztAAAAAElFTkSuQmCC" alt="Figure: Barcode"><br>
+                    <p><a href="signin.html" id="mode-manual">Unable to scan?</a></p>
+                </li>
+            <li>
+                <p>Enter the one-time code from the app, then press Continue.</p>
+                <p>Provide a Device Name to help you manage your OTP devices.</p>
+            </li>
+        </ol>
+        <form class="pf-v5-c-form pf-v5-u-w-100" id="kc-totp-settings-form" method="post" novalidate="novalidate">
+            <div class="pf-v5-c-form__group">
+                <div class="pf-v5-c-form__label">
+                    <label class="pf-v5-c-form__label" for="form-vertical-name">
+                        <span class="pf-v5-c-form__label-text">One-time code</span>&nbsp;<span class="pf-v5-c-form__label-required" aria-hidden="true">*</span>
+                    </label>
+                </div>
+                <div class="pf-v5-c-form-control ">
+                    <input type="text" required="" id="totp" name="totp" autocomplete="off" aria-invalid="">
+                </div>
+            </div>
+            <div class="pf-v5-c-form__group">
+                <div class="pf-v5-c-form__label">
+                    <label class="pf-v5-c-form__label" for="form-vertical-name">
+                        <span class="pf-v5-c-form__label-text">Device Name</span>
+                    </label>
+                </div>
+                <div class="pf-v5-c-form-control ">
+                    <input type="text" id="userLabel" name="userLabel" autocomplete="off" aria-invalid="">
+                </div>
+            </div>
+            <div class="pf-v5-c-form__group">
+    <div id="kc-form-options" class="">
+        <div class=""> 
+  <div class="pf-v5-c-check">
+    <label for="logout-sessions" class="pf-v5-c-check">
+      <input class="pf-v5-c-check__input" type="checkbox" id="logout-sessions" name="logout-sessions">
+      <span class="pf-v5-c-check__label">Sign out from other devices</span>
+    </label>
+  </div>
+        </div>
+    </div>
+            </div>
+            <div class="pf-v5-c-form__group pf-m-action">
+                <div class="pf-v5-c-form__actions">
+                        <input type="submit" class="pf-v5-c-button pf-v5-c-button pf-m-primary pf-m-block " id="saveTOTPBtn" value="Continue">
+                </div>
+            </div>
+        </form>
+          <div class="pf-v5-c-login__main-footer">
+<!-- template: login-config-totp.ftl -->
+          </div>
+      </div>
+        <div class="pf-v5-c-login__main-footer">
+        </div>
+    </main>
+  </div>
+</div>
+<script>
+// Preview only: the eye button works, and buttons move between the sample pages.
+document.querySelectorAll('[data-password-toggle]').forEach(b=>b.onclick=()=>{const i=document.getElementById(b.getAttribute('aria-controls')),s=i.type==='password';i.type=s?'text':'password';b.firstElementChild.className=s?b.dataset.iconHide:b.dataset.iconShow;b.setAttribute('aria-label',s?b.dataset.labelHide:b.dataset.labelShow)});
+const next={signin:'wrong',wrong:'wrong',forgot:'sent',sent:'wrong'}[document.body.dataset.preview];
+document.querySelectorAll('form').forEach(f=>f.onsubmit=e=>{e.preventDefault();if(next)location.href=next+'.html'});
+</script>
+</body></html>
